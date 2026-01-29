@@ -1,0 +1,22 @@
+# Dionis pipeline: MongoDB + MinIO. Run: docker-compose -f docker-initial.yml up -d
+# Used by: pipeline.py and steps (scrape_species, audio_pipeline, report) via config.py
+version: "3.8"
+services:
+  mongo:
+    image: mongo:latest
+    container_name: dionis-mongo
+    ports:
+      - "27017:27017"
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    container_name: dionis-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
